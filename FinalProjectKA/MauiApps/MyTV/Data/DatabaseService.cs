@@ -12,7 +12,7 @@ namespace Data
         {
             string dbPath = Path.Combine(
                 FileSystem.AppDataDirectory,
-                "MyTv.db3");
+                "MyTV.db3");
 
             database = new SQLiteAsyncConnection(dbPath);
         }
@@ -39,6 +39,25 @@ namespace Data
         public async Task<int> UpdateUser(User user)
         {
             return await database.UpdateAsync(user);
+        }
+        public async Task<int> AddMediaItem(MediaItem mediaItem)
+        {
+            return await database.InsertAsync(mediaItem);
+        }
+
+        public async Task<int> AddRating(Rating rating)
+        {
+            return await database.InsertAsync(rating);
+        }
+
+        public async Task<int> AddWatchlistItem(WatchlistItem item)
+        {
+            return await database.InsertAsync(item);
+        }
+
+        public async Task<int> AddViewingHistoryItem(ViewingHistoryItem item)
+        {
+            return await database.InsertAsync(item);
         }
     }
 }

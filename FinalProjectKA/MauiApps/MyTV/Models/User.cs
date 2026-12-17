@@ -24,28 +24,6 @@ namespace Models
 
         public bool IsBlocked { get; set; }
 
-        public Rating Rating
-        {
-            get => default;
-            set
-            {
-            }
-        }
-
-        public WatchlistItem WatchlistItem
-        {
-            get => default;
-            set
-            {
-            }
-        }
-
-        public ViewingHistoryItem ViewingHistoryItem
-        {
-            get => default;
-            set
-            {
-            }
-        }
+        
     }
 }

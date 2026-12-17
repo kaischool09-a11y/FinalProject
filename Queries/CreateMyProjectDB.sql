@@ -8,7 +8,7 @@ CREATE TABLE Users (
     FirstName TEXT,
     LastName TEXT,
     IsBlocked INTEGER DEFAULT 0
-);
+); 
 
 CREATE TABLE MediaItems (
     MediaItemId INTEGER PRIMARY KEY ,

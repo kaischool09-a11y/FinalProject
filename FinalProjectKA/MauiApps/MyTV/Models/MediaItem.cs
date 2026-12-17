@@ -26,28 +26,6 @@ namespace Models
 
         public string Genre { get; set; } = string.Empty;
 
-        public Rating Rating
-        {
-            get => default;
-            set
-            {
-            }
-        }
-
-        public WatchlistItem WatchlistItem
-        {
-            get => default;
-            set
-            {
-            }
-        }
-
-        public ViewingHistoryItem ViewingHistoryItem
-        {
-            get => default;
-            set
-            {
-            }
-        }
+       
     }
 }
