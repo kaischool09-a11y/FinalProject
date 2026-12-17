@@ -1,0 +1,62 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ClassDiagram MajorVersion="1" MinorVersion="1">
+  <Class Name="Models.User">
+    <Position X="0.5" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAACAEAAAAAAAAAAEQAAAAgAAAAAAgECACAAAAAAAAg=</HashCode>
+      <FileName>Models\User.cs</FileName>
+    </TypeIdentifier>
+    <ShowAsAssociation>
+      <Property Name="WatchlistItem" />
+      <Property Name="ViewingHistoryItem" />
+    </ShowAsAssociation>
+  </Class>
+  <Class Name="Models.WatchlistItem">
+    <Position X="3" Y="3.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAQQAAAAAAAAA=</HashCode>
+      <FileName>Models\WatchlistItem.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Models.ViewingHistoryItem">
+    <Position X="3" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAABgAAAAAAAACAAAAABAAAAA=</HashCode>
+      <FileName>Models\ViewingHistoryItem.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Models.Rating">
+    <Position X="6.5" Y="4.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAIAAgAAAAAABgAAAAAAAAAAACCAAAAAAA=</HashCode>
+      <FileName>Models\Rating.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Models.MediaItem">
+    <Position X="5.5" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAACAAACAIAIAEgAAAIAABAAAAAAAQEAACAAAAAAAAA=</HashCode>
+      <FileName>Models\MediaItem.cs</FileName>
+    </TypeIdentifier>
+    <ShowAsAssociation>
+      <Property Name="Rating" />
+      <Property Name="WatchlistItem" />
+      <Property Name="ViewingHistoryItem" />
+    </ShowAsAssociation>
+  </Class>
+  <Class Name="Models.LoginResult">
+    <Position X="7.75" Y="1" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAA=</HashCode>
+      <FileName>Models\LoginResult.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Models.AppSession">
+    <Position X="8" Y="3" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAIAAAAAAAAAAAAAAQAAAAAAAAAACAAAAAAA=</HashCode>
+      <FileName>Models\AppSession.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Font Name="Segoe UI" Size="9" />
+</ClassDiagram>

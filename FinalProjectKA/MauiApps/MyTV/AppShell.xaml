@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="MyTV.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:MyTV"
+     xmlns:views="clr-namespace:Views"
+ Shell.FlyoutBehavior="Flyout">
+   
+
+   <!--<ShellContent
+        Title="Home"
+        ContentTemplate="{DataTemplate local:MainPage}"
+        Route="MainPage" />-->
+   
+
+
+    <ShellContent
+        Title="דף הבית"
+        ContentTemplate="{DataTemplate views:WelcomePage}"
+        Route="WelcomePage" />
+
+    <ShellContent
+        Title="חיפוש"
+        ContentTemplate="{DataTemplate views:SearchPage}"
+        Route="SearchPage" />
+
+    <ShellContent
+        Title="המלצות"
+        ContentTemplate="{DataTemplate views:RecommendationsPage}"
+        Route="RecommendationsPage" />
+
+    <ShellContent
+        Title="רשימת צפייה"
+        ContentTemplate="{DataTemplate views:WatchlistPage}"
+        Route="WatchlistPage" />
+
+    <ShellContent
+        Title="היסטוריית צפייה"
+        ContentTemplate="{DataTemplate views:ViewingHistoryPage}"
+        Route="ViewingHistoryPage" />
+
+    <ShellContent
+        Title="עדכון סיסמה"
+        ContentTemplate="{DataTemplate views:UpdatePasswordPage}"
+        Route="UpdatePasswordPage" />
+
+    <ShellContent
+        Title="מנהל מערכת"
+        ContentTemplate="{DataTemplate views:AdminPage}"
+        Route="AdminPage" />
+
+    <ShellContent
+        Title="אודות"
+        ContentTemplate="{DataTemplate views:AboutPage}"
+        Route="AboutPage" />
+
+    <ShellContent
+        Title="יצירת קשר"
+        ContentTemplate="{DataTemplate views:ContactPage}"
+        Route="ContactPage" />
+
+</Shell>
