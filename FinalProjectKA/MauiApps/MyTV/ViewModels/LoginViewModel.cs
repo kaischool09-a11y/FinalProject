@@ -1,21 +1,21 @@
 ﻿
 using System.Windows.Input;
-using Data;
 using Models;
-using   Views;
+using Services;
+using Views;
 
 namespace ViewModels
 {
     public class LoginViewModel
     {
-        private DatabaseService database;
+        private IDatabaseService database;
 
-        public string Username { get; set; }
-        public string Password { get; set; }
+        public string Username { get; set; } = "";
+        public string Password { get; set; } = "";
 
         public ICommand LoginCommand { get; set; }
 
-        public LoginViewModel(DatabaseService database)
+        public LoginViewModel(IDatabaseService database)
         {
             this.database = database;
 
@@ -29,9 +29,10 @@ namespace ViewModels
                     return;
                 }
 
-                User user = await database.GetUserByUsername(Username);
+                User user = await database.ValidateUserAsync(
+                    Username, Password);
 
-                if (user == null || user.Password != Password)
+                if (user == null)
                 {
                     await Shell.Current.DisplayAlertAsync(
                         "Error", "Incorrect username or password", "OK");

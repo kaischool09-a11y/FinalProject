@@ -2,7 +2,7 @@
 using Data;
 using ViewModels;
 using Views;
-
+using Services;
 
 
 namespace MyTV
@@ -11,9 +11,9 @@ namespace MyTV
             public static MauiApp CreateMauiApp()
             {
                 var builder = MauiApp.CreateBuilder();
-                builder.Services.AddSingleton<DatabaseService>();
+            builder.Services.AddSingleton<IDatabaseService, SQLiteDatabaseService>();
 
-                builder.Services.AddTransient<LoginViewModel>();
+            builder.Services.AddTransient<LoginViewModel>();
                 builder.Services.AddTransient<RegisterViewModel>();
                 builder.Services.AddTransient<HomeViewModel>();
                 builder.Services.AddTransient<UpdateUserViewModel>();

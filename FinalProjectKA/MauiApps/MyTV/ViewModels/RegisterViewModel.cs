@@ -1,12 +1,13 @@
-﻿using System.Windows.Input;
-using Data;
+﻿
+using System.Windows.Input;
 using Models;
+using Services;
 
 namespace ViewModels
 {
     public class RegisterViewModel
     {
-        private DatabaseService database;
+        private IDatabaseService database;
 
         public string Username { get; set; }
         public string Password { get; set; }
@@ -14,9 +15,9 @@ namespace ViewModels
 
         public ICommand RegisterCommand { get; set; }
 
-        public RegisterViewModel()
+        public RegisterViewModel(IDatabaseService database)
         {
-            database = new DatabaseService();
+            this.database = database;
 
             RegisterCommand = new Command(async () =>
             {
@@ -36,9 +37,9 @@ namespace ViewModels
                     return;
                 }
 
-                User existingUser = await database.GetUserByUsername(Username);
+                bool exists = await database.DoesUserExistAsync(Username);
 
-                if (existingUser != null)
+                if (exists)
                 {
                     await Shell.Current.DisplayAlertAsync(
                         "Error", "Username already exists", "OK");
@@ -49,11 +50,11 @@ namespace ViewModels
                 {
                     Username = Username,
                     Password = Password,
-                    Role = "User",
+                    Role = "Registered",
                     IsBlocked = false
                 };
 
-                await database.AddUser(newUser);
+                await database.RegisterUserAsync(newUser);
 
                 await Shell.Current.DisplayAlertAsync(
                     "Success", "Registration completed!", "OK");
