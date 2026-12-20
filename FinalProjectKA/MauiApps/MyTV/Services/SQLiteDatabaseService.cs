@@ -3,12 +3,12 @@ using Models;
 using MyTV;
 
 namespace Services
-{
+{  
     public class SQLiteDatabaseService : IDatabaseService
     {
         private SQLiteAsyncConnection? database;
         private readonly string databasePath;
-        private readonly SQLiteOpenFlags flags;
+        private readonly SQLiteOpenFlags flags; 
 
         public SQLiteDatabaseService()
         {
