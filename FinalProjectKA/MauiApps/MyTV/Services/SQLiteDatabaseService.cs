@@ -3,12 +3,12 @@ using Models;
 using MyTV;
 
 namespace Services
-{  
+{
     public class SQLiteDatabaseService : IDatabaseService
     {
         private SQLiteAsyncConnection? database;
         private readonly string databasePath;
-        private readonly SQLiteOpenFlags flags; 
+        private readonly SQLiteOpenFlags flags;
 
         public SQLiteDatabaseService()
         {
@@ -39,11 +39,14 @@ namespace Services
             if (database == null)
                 return;
 
-            var existingUsers = await database.Table<User>().CountAsync();
+            User existingAdmin = await database.Table<User>()
+                .Where(u => u.Username == "admin")
+                .FirstOrDefaultAsync();
 
-            if (existingUsers == 0)
-            {
-                User admin = new User
+            if (existingAdmin != null)
+                return;
+
+            User admin = new User
             {
                 Username = "admin",
                 Password = "admin123",
@@ -72,6 +75,7 @@ namespace Services
                 MediaItemId = movie.MediaItemId,
                 DateAdded = DateTime.Now
             };
+
             await database.InsertAsync(watchlistItem);
 
             Rating rating = new Rating
@@ -79,8 +83,10 @@ namespace Services
                 UserId = admin.UserId,
                 MediaItemId = movie.MediaItemId,
                 Score = 5,
-                Review = "Excellent movie!"
+                Review = "Excellent movie!",
+                DateRated = DateTime.Now
             };
+
             await database.InsertAsync(rating);
 
             ViewingHistoryItem historyItem = new ViewingHistoryItem
@@ -89,9 +95,8 @@ namespace Services
                 MediaItemId = movie.MediaItemId,
                 DateWatched = DateTime.Now
             };
-            await database.InsertAsync(historyItem);
 
-                }
+            await database.InsertAsync(historyItem);
         }
 
         // Users
